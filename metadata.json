@@ -1,0 +1,6 @@
+{
+  "name": "ClearFrame",
+  "description": "Upgrade low-quality videos to crisp HD and 4K with real-time GPU sharpening, denoising, HDR tone recovery, AI Auto-Enhance, and audio-preserved export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
