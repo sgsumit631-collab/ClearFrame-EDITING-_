@@ -92,7 +92,6 @@ function createRateLimiter(maxRequests: number, windowMs: number) {
     }
     recent.push(now);
     hits.set(ip, recent);
-    // Keep memory bounded
     if (hits.size > 2000) {
       for (const [key, list] of hits.entries()) {
         if (list.every((ts) => now - ts >= windowMs)) hits.delete(key);
@@ -125,7 +124,7 @@ async function createServer() {
   app.disable("x-powered-by");
   app.set("trust proxy", 1);
 
-  // Security headers (preserve iframe embedding inside preview environment)
+  // Security headers (preserve cross-origin preview iframe embedding)
   app.use((_req, res, next) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
@@ -185,7 +184,6 @@ async function createServer() {
     const isLicense = licenseCodes.some((candidate) => timingSafeMatch(submitted, candidate));
 
     if (!isOwner && !isLicense) {
-      // Brief jittered delay slows automated guessing attempts
       await new Promise((r) => setTimeout(r, 350));
       res.status(403).json({ unlocked: false, error: "Invalid code. Please check and try again." });
       return;
@@ -450,7 +448,7 @@ async function createServer() {
           "You are an elite Hollywood DI colorist and viral short-form video director.",
           "Given the user's look description (and optional video frame), output an exact, cohesive visual recipe JSON for a real-time WebGL grading engine.",
           "Valid filterId values: 'none','teal-orange','warm-sunset','moody-dark','film-35mm','vivid-pop','cyber-night','bw-noir','vintage-fade','golden-hour','cool-arctic','matte-cinema'.",
-          "Valid effectId values: 'none','rgb-glitch','vhs-retro','dream-glow','chromatic-lens','pulse-beat','light-leak','edge-neon','retro-sepia','flash-strobe','cinema-bars'.",
+          "Valid effectId values: 'none','rgb-glitch','vhs-retro','dream-glow','chromatic-lens','pulse-beat','light-leak','edge-neon','retro-sepia','flash-strobe','cinema-bars','lightning-bolt','diamond-sparkle','rain-glass','kaleido-mirror','thermal-cam','halation-35','ripple-wave','speed-lines'.",
           "Color wheel vectors (x,y in -0.5 to 0.5): x positive=warm/orange-red, x negative=cool/cyan-blue; y positive=magenta-gold highlights, y negative=green-teal shadows. Keep subtle (-0.35 to 0.35) for cinema polish.",
           "Valid textStyle values: 'clean','bold-yellow','subtitle','accent-box','minimal'.",
           "Valid aspectRatio values: 'original','9:16','1:1','4:5','16:9'.",
