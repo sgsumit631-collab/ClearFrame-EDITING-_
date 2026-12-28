@@ -639,7 +639,7 @@ async function createServer() {
     const distDir = path.resolve(__dirname, "dist");
     if (fs.existsSync(distDir)) {
       app.use(express.static(distDir));
-      app.get("*", (_req, res) => {
+      app.get("/{*splat}", (_req, res) => {
         res.sendFile(path.join(distDir, "index.html"));
       });
     }
